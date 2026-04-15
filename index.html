@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deal Studio — Digital Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --white: #ffffff;
+    --off: #f5f4f1;
+    --blue: #0047FF;
+    --blue-dim: rgba(0,71,255,0.08);
+    --blue-mid: rgba(0,71,255,0.15);
+    --muted: #767676;
+    --border: #e0e0e0;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    height: 64px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    transition: box-shadow 0.3s;
+  }
+
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+
+  .nav-logo {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.05em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--blue); }
+
+  .nav-right { display: flex; align-items: center; gap: 2.5rem; }
+
+  .nav-link {
+    font-size: 0.83rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--blue);
+    transition: width 0.25s ease;
+  }
+
+  .nav-link:hover { color: var(--black); }
+  .nav-link:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--black);
+    color: #fff;
+    padding: 0.62rem 1.4rem;
+    border-radius: 100px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    border-radius: 100px;
+  }
+
+  .nav-cta:hover::before { transform: scaleX(1); }
+  .nav-cta:hover { box-shadow: 0 6px 24px rgba(0,71,255,0.4); transform: translateY(-1px); }
+  .nav-cta-label { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 9rem 3rem 5rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--blue-dim);
+    border: 1px solid rgba(0,71,255,0.2);
+    border-radius: 100px;
+    padding: 0.42rem 1.1rem 0.42rem 0.65rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--blue);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .badge-pulse {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.4; transform:scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.6rem, 7vw, 6.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.045em;
+    color: var(--black);
+    margin-bottom: 2rem;
+    max-width: 820px;
+  }
+
+  h1 .accent {
+    color: var(--blue);
+    position: relative;
+    display: inline-block;
+  }
+
+  h1 .accent::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 0;
+    width: 100%; height: 5px;
+    background: var(--blue);
+    opacity: 0.2;
+    border-radius: 2px;
+  }
+
+  .hero-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 420px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--black);
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.28s cubic-bezier(.25,.8,.25,1), box-shadow 0.28s;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,71,255,0.35); }
+  .btn-primary > * { position: relative; z-index: 1; }
+
+  .btn-primary .arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; height: 24px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    transition: transform 0.25s;
+  }
+
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.83rem;
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.2s, gap 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--black); gap: 0.8rem; }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+  }
+
+  .stat {
+    padding: 2.2rem 0;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .stat:hover::before { transform: scaleY(1); }
+
+  .stat-inner {
+    position: relative;
+    z-index: 1;
+    padding: 0 2.5rem;
+  }
+
+  .stat-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.05em;
+    transition: color 0.3s;
+  }
+
+  .stat-num .blue { color: var(--blue); transition: color 0.3s; }
+  .stat:hover .stat-num { color: #fff; }
+  .stat:hover .stat-num .blue { color: rgba(255,255,255,0.7); }
+
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .stat:hover .stat-label { color: rgba(255,255,255,0.7); }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--black);
+    overflow: hidden;
+    padding: 0.9rem 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  @keyframes marquee {
+    0%{ transform: translateX(0); }
+    100%{ transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0 1.8rem;
+    white-space: nowrap;
+    color: #ffffff;
+  }
+
+  .marquee-dot {
+    color: var(--blue);
+    font-size: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 7rem 3rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 1.5rem; height: 2px;
+    background: var(--blue);
+    border-radius: 2px;
+  }
+
+  h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--black);
+    margin-bottom: 0.9rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 500px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── STEPS ── */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 1rem;
+  }
+
+  .step {
+    background: var(--off);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.35s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    border-radius: 16px;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .step:hover::before { transform: translateY(0); }
+  .step:hover { border-color: var(--blue); box-shadow: 0 16px 50px rgba(0,71,255,0.25); transform: translateY(-6px); }
+
+  .step-inner { position: relative; z-index: 1; }
+
+  .step-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 3rem;
+    letter-spacing: -0.05em;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s;
+  }
+
+  .step:hover .step-num { color: rgba(255,255,255,0.2); }
+
+  .step-emoji {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+    transition: transform 0.35s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .step:hover .step-emoji { transform: scale(1.2) rotate(-5deg); }
+
+  .step-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.7rem;
+    color: var(--black);
+    transition: color 0.3s;
+  }
+
+  .step:hover .step-title { color: #fff; }
+
+  .step-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  .step:hover .step-desc { color: rgba(255,255,255,0.75); }
+
+  .step-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    transition: all 0.3s;
+  }
+
+  .step:hover .step-arrow { border-color: rgba(255,255,255,0.4); color: #fff; transform: rotate(45deg); }
+
+  /* ── SERVICES ── */
+  .services-bg {
+    background: var(--off);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 1rem;
+  }
+
+  .service-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .service-card:hover::before { left: 100%; }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 0;
+    background: linear-gradient(to top, rgba(0,71,255,0.05), transparent);
+    transition: height 0.4s ease;
+  }
+
+  .service-card:hover::after { height: 120px; }
+
+  .service-card:hover {
+    border-color: rgba(0,71,255,0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 14px 45px rgba(0,71,255,0.12);
+  }
+
+  .service-icon-wrap {
+    width: 48px; height: 48px;
+    background: var(--blue-dim);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.4rem;
+    transition: background 0.3s, transform 0.35s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .service-card:hover .service-icon-wrap { background: var(--blue-mid); transform: scale(1.1) rotate(-8deg); }
+
+  .service-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.025em;
+    color: var(--black);
+    margin-bottom: 0.6rem;
+    transition: color 0.25s;
+  }
+
+  .service-card:hover .service-name { color: var(--blue); }
+
+  .service-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.72;
+    font-weight: 300;
+    margin-bottom: 1.6rem;
+  }
+
+  .service-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .service-price {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.04em;
+    color: var(--black);
+  }
+
+  .service-price span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+
+  .service-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--blue-dim);
+    color: var(--blue);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  .service-card:hover .service-tag { background: var(--blue); color: #fff; }
+
+  /* ── CTA ── */
+  .cta-block {
+    background: var(--black);
+    border-radius: 20px;
+    padding: 5rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,71,255,0.35) 0%, transparent 70%);
+    pointer-events: none;
+    animation: floatOrb 6s ease-in-out infinite;
+  }
+
+  .cta-block::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 5%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,71,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+    animation: floatOrb 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes floatOrb {
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-20px); }
+  }
+
+  .cta-pill {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(0,71,255,0.2);
+    border: 1px solid rgba(0,71,255,0.35);
+    color: #7ea5ff;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.38rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-sub {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.75;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+  }
+
+  .cta-right { position: relative; z-index: 1; flex-shrink: 0; }
+
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: #fff;
+    color: var(--black);
+    padding: 1.1rem 2.2rem;
+    border-radius: 10px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.28s cubic-bezier(.25,.8,.25,1), box-shadow 0.28s, color 0.28s;
+  }
+
+  .btn-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .btn-cta:hover::before { transform: scaleX(1); }
+  .btn-cta:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0,71,255,0.5); }
+  .btn-cta > * { position: relative; z-index: 1; }
+
+  .btn-cta .icon {
+    width: 28px; height: 28px;
+    background: var(--off);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem;
+    transition: background 0.25s;
+  }
+
+  .btn-cta:hover .icon { background: rgba(255,255,255,0.2); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: -0.04em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .footer-logo span { color: var(--blue); }
+  .footer-text { font-size: 0.78rem; color: var(--muted); font-weight: 300; }
+
+  /* ══════════════════════════════════════
+     SCROLL ANIMATIONS
+  ══════════════════════════════════════ */
+
+  /* Fade up — default */
+  [data-anim] {
+    opacity: 0;
+    transition-timing-function: cubic-bezier(.25,.8,.25,1);
+    transition-property: opacity, transform, clip-path;
+  }
+
+  [data-anim="fade-up"]    { transform: translateY(40px); transition-duration: 0.75s; }
+  [data-anim="fade-left"]  { transform: translateX(-50px); transition-duration: 0.75s; }
+  [data-anim="fade-right"] { transform: translateX(50px); transition-duration: 0.75s; }
+  [data-anim="scale-up"]   { transform: scale(0.92); transition-duration: 0.65s; }
+  [data-anim="clip-up"] {
+    clip-path: inset(100% 0 0 0);
+    transform: none;
+    opacity: 1;
+    transition-duration: 0.9s;
+    transition-timing-function: cubic-bezier(.77,0,.18,1);
+  }
+  [data-anim="line-grow"] {
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 1;
+    transition-duration: 1s;
+    transition-timing-function: cubic-bezier(.77,0,.18,1);
+  }
+
+  /* Delays */
+  [data-delay="100"] { transition-delay: 0.1s; }
+  [data-delay="200"] { transition-delay: 0.2s; }
+  [data-delay="300"] { transition-delay: 0.3s; }
+  [data-delay="400"] { transition-delay: 0.4s; }
+  [data-delay="500"] { transition-delay: 0.5s; }
+  [data-delay="600"] { transition-delay: 0.6s; }
+
+  /* Active state */
+  [data-anim].anim-in { opacity: 1; transform: none; clip-path: inset(0% 0 0 0); }
+
+  /* ── DIVIDER LINE ── */
+  .divider {
+    width: 100%;
+    height: 1.5px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 1;
+    margin: 0 0 3rem 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){ .steps { grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:640px){
+    .services-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .cta-block { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 2rem; border-radius: 14px; }
+    .hero-actions { align-items: flex-start; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+  @media(max-width:600px){
+    nav { padding: 0 1.5rem; }
+    .nav-link { display: none; }
+    .hero { padding: 7.5rem 1.5rem 4rem; }
+    .section { padding: 5rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="#" class="nav-logo">DEAL<span>.</span>STUDIO</a>
+  <div class="nav-right">
+    <a href="#how" class="nav-link">How It Works</a>
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#audit" class="nav-cta"><span class="nav-cta-label">Free Audit →</span></a>
+  </div>
+</nav>
+
+<!-- HERO — no scroll anims, loads immediately -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="badge-pulse"></span>
+    Now accepting new clients — Vandalia, IL & surrounding areas
+  </div>
+  <h1>We make your<br>business <span class="accent">impossible</span><br>to ignore online.</h1>
+  <div class="hero-row">
+    <p class="hero-sub">Fast, clean digital solutions for small businesses that want more customers — not more headaches. No contracts. No retainers. Just results.</p>
+    <div class="hero-actions">
+      <a href="#audit" class="btn-primary"><span>Get Your Free Audit</span><span class="arrow">→</span></a>
+      <a href="#services" class="btn-ghost">See what we offer →</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-inner">
+        <div class="stat-num">48<span class="blue">hr</span></div>
+        <div class="stat-label">Avg Turnaround</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-inner">
+        <div class="stat-num"><span class="blue">$</span>0</div>
+        <div class="stat-label">Free Audit — No Catch</div>
+      </div>
+    </div>
+    <div class="stat">
+      <div class="stat-inner">
+        <div class="stat-num">100<span class="blue">%</span></div>
+        <div class="stat-label">Project Based — No Monthly Fees</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Website Design</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">SEO</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Brand Identity</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Google Business</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Logo Design</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Digital Strategy</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Landing Pages</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Local SEO</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Web Design</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">SEO Audits</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Logo & Branding</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Google Business Setup</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Website Design</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">SEO</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Brand Identity</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Google Business</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Logo Design</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Digital Strategy</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Landing Pages</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Local SEO</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Web Design</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">SEO Audits</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Logo & Branding</span><span class="marquee-dot">●</span>
+    <span class="marquee-item">Google Business Setup</span><span class="marquee-dot">●</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div data-anim="fade-up">
+    <div class="section-eyebrow">How it works</div>
+  </div>
+  <h2 data-anim="clip-up">Simple process.<br>Real results.</h2>
+  <div class="divider" data-anim="line-grow" data-delay="200"></div>
+  <p class="section-sub" data-anim="fade-up" data-delay="300">No agency jargon. No surprise invoices. A clean four-step process that gets your business performing better online — fast.</p>
+
+  <div class="steps">
+    <div class="step" data-anim="fade-up" data-delay="100">
+      <div class="step-inner">
+        <div class="step-num">01</div>
+        <span class="step-emoji">🔍</span>
+        <div class="step-title">Free Audit</div>
+        <p class="step-desc">We analyze your full online presence and show you exactly what's costing you customers — zero cost, zero pressure.</p>
+        <div class="step-arrow">↗</div>
+      </div>
+    </div>
+    <div class="step" data-anim="fade-up" data-delay="200">
+      <div class="step-inner">
+        <div class="step-num">02</div>
+        <span class="step-emoji">📞</span>
+        <div class="step-title">Quick Call</div>
+        <p class="step-desc">20 minutes. We walk through the findings together and you decide if you want us to fix it. No hard sell. Ever.</p>
+        <div class="step-arrow">↗</div>
+      </div>
+    </div>
+    <div class="step" data-anim="fade-up" data-delay="300">
+      <div class="step-inner">
+        <div class="step-num">03</div>
+        <span class="step-emoji">⚡</span>
+        <div class="step-title">We Build It</div>
+        <p class="step-desc">You approve the plan, we get to work. Fast turnaround, constant communication, no surprises.</p>
+        <div class="step-arrow">↗</div>
+      </div>
+    </div>
+    <div class="step" data-anim="fade-up" data-delay="400">
+      <div class="step-inner">
+        <div class="step-num">04</div>
+        <span class="step-emoji">📈</span>
+        <div class="step-title">You Grow</div>
+        <p class="step-desc">Your new presence goes live and starts pulling in the customers you've been missing. Clean delivery. Done deal.</p>
+        <div class="step-arrow">↗</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="services-bg" id="services">
+  <div class="section">
+    <div data-anim="fade-up"><div class="section-eyebrow">What we offer</div></div>
+    <h2 data-anim="clip-up">One-time projects.<br>Zero ongoing fees.</h2>
+    <div class="divider" data-anim="line-grow" data-delay="200"></div>
+    <p class="section-sub" data-anim="fade-up" data-delay="300">Every service is a finished deliverable. Pay once, own it forever. No subscriptions, no retainers, no surprises.</p>
+
+    <div class="services-grid">
+      <div class="service-card" data-anim="scale-up" data-delay="100">
+        <div class="service-icon-wrap">🌐</div>
+        <div class="service-name">Website Design</div>
+        <p class="service-desc">A fast, modern, mobile-friendly website built to convert visitors into paying customers. Designed, built, delivered — yours to keep forever.</p>
+        <div class="service-footer">
+          <div class="service-price">From $299 <span>/ one time</span></div>
+          <span class="service-tag">Most Popular</span>
+        </div>
+      </div>
+      <div class="service-card" data-anim="scale-up" data-delay="200">
+        <div class="service-icon-wrap">📈</div>
+        <div class="service-name">SEO Audit & Optimization</div>
+        <p class="service-desc">We find why you're invisible on Google and fix it. Full audit delivered plus hands-on optimization to get you ranking for local searches that matter.</p>
+        <div class="service-footer">
+          <div class="service-price">From $299 <span>/ one time</span></div>
+          <span class="service-tag">High ROI</span>
+        </div>
+      </div>
+      <div class="service-card" data-anim="scale-up" data-delay="300">
+        <div class="service-icon-wrap">🎨</div>
+        <div class="service-name">Logo & Brand Identity</div>
+        <p class="service-desc">A professional logo and brand kit that makes your business look like it belongs at the top of its market. First impressions close deals.</p>
+        <div class="service-footer">
+          <div class="service-price">From $199 <span>/ one time</span></div>
+          <span class="service-tag">High Impact</span>
+        </div>
+      </div>
+      <div class="service-card" data-anim="scale-up" data-delay="400">
+        <div class="service-icon-wrap">📍</div>
+        <div class="service-name">Google Business Setup</div>
+        <p class="service-desc">Get properly listed, verified, and optimized on Google Maps so local customers searching right now can actually find and choose you.</p>
+        <div class="service-footer">
+          <div class="service-price">From $99 <span>/ one time</span></div>
+          <span class="service-tag">Fast Results</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="section" id="audit">
+  <div class="cta-block" data-anim="scale-up">
+    <div>
+      <div class="cta-pill">100% Free — No Obligation Whatsoever</div>
+      <div class="cta-title">See exactly what's holding your business back online.</div>
+      <p class="cta-sub">We'll run a full audit of your website, Google presence, and local SEO — then walk you through it on a 20-minute call. No pitch. No pressure. Just real information you can actually use.</p>
+    </div>
+    <div class="cta-right">
+      <a href="mailto:your@email.com" class="btn-cta">
+        <span class="icon">✉️</span>
+        <span>Get My Free Audit</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="footer-logo">DEAL<span>.</span>STUDIO</a>
+  <div class="footer-text">Vandalia, IL · Available now for new clients</div>
+</footer>
+
+<script>
+  // Nav shadow on scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll-triggered animations
+  const animEls = document.querySelectorAll('[data-anim]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('anim-in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  animEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
